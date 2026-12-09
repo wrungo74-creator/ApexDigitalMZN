@@ -6,8 +6,10 @@
    ========================================================= */
 window.I18N = {
   pt: {
-    "meta.title": "Apex Digital — Websites, lojas online, design gráfico e redes sociais",
-    "meta.desc": "Apex Digital: soluções digitais criativas e funcionais para negócios em Moçambique e no mercado internacional. Websites, lojas online, design gráfico e gestão de redes sociais.",
+    "meta.title": "Apex Digital Moçambique | Criação de Sites e Lojas Online",
+    "meta.desc": "A Apex Digital cria websites, lojas online, flyers e soluções de gestão de redes sociais para empresas e pequenos negócios em Moçambique e no mercado internacional.",
+    "meta.ogAlt": "Apex Digital — criação de websites, lojas online e design gráfico em Moçambique",
+    "meta.schemaDesc": "Estúdio digital que cria websites, lojas online, design gráfico (incluindo flyers) e gestão de redes sociais para empresas e pequenos negócios em Moçambique, com atendimento remoto internacional.",
 
     "skip": "Saltar para o conteúdo",
     "nav.home": "Início",
@@ -184,8 +186,10 @@ window.I18N = {
   },
 
   en: {
-    "meta.title": "Apex Digital — Websites, online stores, graphic design and social media",
-    "meta.desc": "Apex Digital: creative and functional digital solutions for businesses in Mozambique and international markets. Websites, online stores, graphic design and social media management.",
+    "meta.title": "Apex Digital Mozambique | Website and Online Store Development",
+    "meta.desc": "Apex Digital builds websites, online stores, flyers and social media management for companies and small businesses in Mozambique and international markets.",
+    "meta.ogAlt": "Apex Digital — website, online store and graphic design services in Mozambique",
+    "meta.schemaDesc": "Digital studio that builds websites, online stores, graphic design (including flyers) and social media management for companies and small businesses in Mozambique, with international remote service.",
 
     "skip": "Skip to content",
     "nav.home": "Home",

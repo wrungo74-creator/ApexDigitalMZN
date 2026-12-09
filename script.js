@@ -69,16 +69,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
 /* ---------- 4. Idiomas ---------- */
 function initLanguage() {
-  let saved = null;
-  try { saved = localStorage.getItem("apex-lang"); } catch (e) { /* sem armazenamento */ }
-  const wanted = SUPPORTED.includes(saved) ? saved : DEFAULT_LANG;
+  // Cada idioma tem a sua página: index.html (PT) e en.html (EN). O idioma vem do <html lang>.
+  const pageLang = SUPPORTED.includes(document.documentElement.lang) ? document.documentElement.lang : DEFAULT_LANG;
+  const PAGES = { pt: "./", en: "en.html" };
 
   $$("[data-lang]").forEach((btn) => btn.addEventListener("click", () => {
-    setLanguage(btn.dataset.lang);
-    try { localStorage.setItem("apex-lang", btn.dataset.lang); } catch (e) { /* ignora */ }
+    const target = btn.dataset.lang;
+    if (target === pageLang) return;
+    try { localStorage.setItem("apex-lang", target); } catch (e) { /* ignora */ }
+    window.location.href = PAGES[target] + window.location.hash;
   }));
 
-  setLanguage(wanted);
+  setLanguage(pageLang);
 }
 
 function setLanguage(lang) {
