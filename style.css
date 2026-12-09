@@ -388,3 +388,21 @@ strong { font-weight: 600; color: var(--white); }
   .js .hero-lines .draw { stroke-dashoffset: 0; }
   .pulse { display: none; }
 }
+
+/* Leque de flyers no cartão do portefólio */
+.pf-visual--design .fan { position: absolute; width: 34%; height: auto; border-radius: 6px; box-shadow: 0 14px 30px rgba(0,0,0,.5); top: 12%; }
+.pf-visual--design .fan--a { left: 12%; transform: rotate(-8deg); }
+.pf-visual--design .fan--c { left: 33%; top: 8%; z-index: 2; }
+.pf-visual--design .fan--b { left: 54%; transform: rotate(8deg); }
+.contact-note { color: var(--text-2); font-size: 14px; margin: 6px 0 14px; }
+.contact-note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+/* Galeria */
+.dialog--gallery { width: min(480px, 100% - 16px); }
+.dialog--gallery .dialog-card { padding: 22px 16px 18px; max-height: calc(100dvh - 16px); overflow-y: auto; }
+.gal-fig { margin: 12px 0; }
+.gal-fig img { display: block; width: 100%; height: auto; max-height: 58dvh; object-fit: contain; border-radius: 10px; background: #000; }
+.dialog--gallery h3 { font-size: 20px; margin: 4px 50px 6px 0; }
+.dialog--gallery .dialog-desc { font-size: 14px; }
+.gal-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px; }
+.gal-nav .btn { padding-inline: 14px; min-height: 44px; }
+.gal-note { color: var(--text-3, var(--text-2)); font-size: 12px; margin-top: 12px; line-height: 1.5; }

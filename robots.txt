@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://wrungo74-creator.github.io/ApexDigital/sitemap.xml
+Sitemap: https://wrungo74-creator.github.io/ApexDigitalMZN/sitemap.xml

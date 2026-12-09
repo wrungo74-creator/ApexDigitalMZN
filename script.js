@@ -9,10 +9,11 @@
    Quando preencheres, o email e as redes sociais aparecem
    automaticamente na secção de contactos e no rodapé. */
 const CONTACT = {
-  whatsapp: "258843838675",
-  email: "",        // ex.: "geral@exemplo.com"
-  instagram: "",    // ex.: "https://instagram.com/apexdigital"
-  facebook: ""      // ex.: "https://facebook.com/apexdigital"
+  whatsapp: "258876838675",   // WhatsApp (mensagens do formulário)
+  calls: "258843838675",      // número para chamadas
+  email: "apexdigital504@gmail.com",
+  instagram: "https://www.instagram.com/apexdigital.mz",
+  facebook: "https://www.facebook.com/profile.php?id=61597242660320"
 };
 
 const DEFAULT_LANG = "pt";
@@ -60,6 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initServiceButtons();
   initPortfolioFilters();
   initProjectDialog();
+  initGallery();
   initForm();
   initWhatsAppFloat();
   renderContacts();
@@ -105,6 +107,8 @@ function setLanguage(lang) {
   if (floatWa) floatWa.href = waUrl(t("wa.hello"));
   const dialog = $("#project-dialog");
   if (dialog && dialog.dataset.project) fillProjectDialog(dialog.dataset.project);
+  const gal = $("#gallery-dialog");
+  if (gal && gal.open) fillGallery();
   renderContacts();
 }
 
@@ -241,6 +245,62 @@ function initPortfolioFilters() {
 /* ---------- 11. Janela de projecto ---------- */
 const PROJECT_BADGES = { p2: "pf.badgeOwn", p3: "pf.badgeConcept" };
 let lastTrigger = null;
+
+/* Galeria de flyers: para acrescentar um flyer, copia os ficheiros .webp para o repositório,
+   acrescenta uma linha aqui e as chaves pf.fN.title / pf.fN.desc em lang.js (PT e EN). */
+const FLYERS = [
+  { img: "flyer-urban-district.webp", key: "pf.f1" },
+  { img: "flyer-aroma-cafe.webp", key: "pf.f2" },
+  { img: "flyer-dripstore.webp", key: "pf.f3" }
+];
+let galIndex = 0;
+
+function fillGallery() {
+  const f = FLYERS[galIndex];
+  const img = $("#gal-img");
+  img.src = f.img;
+  img.alt = `${t("pf.galAlt")}: ${t(f.key + ".title")}`;
+  $("#gal-title").textContent = t(f.key + ".title");
+  $("#gal-desc").textContent = t(f.key + ".desc");
+  $("#gal-count").textContent = `${galIndex + 1} / ${FLYERS.length}`;
+  FLYERS.forEach((x, i) => { if (Math.abs(i - galIndex) === 1) new Image().src = x.img; });
+}
+
+function initGallery() {
+  const dialog = $("#gallery-dialog");
+  if (!dialog) return;
+  const go = (d) => { galIndex = (galIndex + d + FLYERS.length) % FLYERS.length; fillGallery(); };
+  const close = () => { if (typeof dialog.close === "function" && dialog.open) dialog.close(); else dialog.removeAttribute("open"); };
+  $$("[data-gallery]").forEach((btn) => btn.addEventListener("click", () => {
+    lastTrigger = btn;
+    galIndex = 0;
+    fillGallery();
+    if (typeof dialog.showModal === "function") dialog.showModal(); else dialog.setAttribute("open", "");
+    document.body.classList.add("no-scroll");
+    $(".dialog-close", dialog).focus();
+  }));
+  $("#gal-prev").addEventListener("click", () => go(-1));
+  $("#gal-next").addEventListener("click", () => go(1));
+  $$("[data-close]", dialog).forEach((b) => b.addEventListener("click", close));
+  dialog.addEventListener("click", (e) => { if (e.target === dialog) close(); });
+  dialog.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") go(-1);
+    else if (e.key === "ArrowRight") go(1);
+    else trapFocus(dialog, e);
+  });
+  let x0 = null;
+  const fig = $(".gal-fig", dialog);
+  fig.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  fig.addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+  });
+  dialog.addEventListener("close", () => {
+    document.body.classList.remove("no-scroll");
+    if (lastTrigger) lastTrigger.focus();
+  });
+}
 
 function fillProjectDialog(id) {
   $("#project-badge").textContent = t(PROJECT_BADGES[id] || "pf.badgeDemo");
