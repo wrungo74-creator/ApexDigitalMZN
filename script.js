@@ -54,6 +54,7 @@ function trapFocus(container, event) {
 document.addEventListener("DOMContentLoaded", () => {
   $$("[data-year]").forEach((n) => { n.textContent = new Date().getFullYear(); });
   initLanguage();
+  initIntro();
   initHeader();
   initMobileMenu();
   initReveal();
@@ -448,4 +449,45 @@ function renderContacts() {
       socials.forEach(([name, url]) => footer.appendChild(el("a", { href: url, target: "_blank", rel: "noopener noreferrer", "data-dynamic": "" }, `${name} ↗`)));
     }
   }
+}
+
+
+/* ---------- Introdução: logótipo ~2 s, depois boas-vindas com botão "Continuar" ---------- */
+function initIntro() {
+  const root = document.documentElement;
+  const intro = $("#intro");
+  if (!intro) return;
+  if (!root.classList.contains("intro-on")) { intro.remove(); return; }
+
+  const card = $(".intro-card", intro);
+  const btn = $("#intro-btn", intro);
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const page = [$(".site-header"), $("#conteudo"), $(".site-footer"), $(".whatsapp-float"), $(".skip-link")].filter(Boolean);
+  intro.hidden = false;
+  document.body.classList.add("no-scroll");
+  page.forEach((n) => n.setAttribute("inert", ""));
+
+  let shown = false;
+  const showCard = () => {
+    if (shown) return; shown = true;
+    card.classList.add("is-in");
+    btn.focus({ preventScroll: true });
+  };
+  const timer = setTimeout(showCard, reduce ? 0 : 2200);
+
+  const finish = () => {
+    clearTimeout(timer);
+    try { sessionStorage.setItem("apex-intro", "1"); } catch (e) { /* ignora */ }
+    page.forEach((n) => n.removeAttribute("inert"));
+    document.body.classList.remove("no-scroll");
+    intro.classList.add("is-leaving");
+    setTimeout(() => { root.classList.remove("intro-on"); intro.remove(); }, reduce ? 0 : 500);
+  };
+  btn.addEventListener("click", finish);
+  intro.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { showCard(); finish(); }
+    else if (e.key === "Tab") { e.preventDefault(); showCard(); btn.focus(); }
+  });
+  // toque no logótipo não bloqueia: quem tiver pressa pode saltar
+  $(".intro-logo", intro).addEventListener("click", showCard);
 }

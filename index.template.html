@@ -1,24 +1,33 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="@@LANG@@">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#080A0F" />
   <title data-i18n="meta.title">{{meta.title}}</title>
   <meta name="description" data-i18n-content="meta.desc" content="{{meta.desc}}" />
-  <link rel="canonical" href="https://wrungo74-creator.github.io/ApexDigitalMZN/" />
+  <link rel="canonical" href="@@URL@@" />
+  <link rel="alternate" hreflang="pt" href="https://wrungo74-creator.github.io/ApexDigitalMZN/" />
+  <link rel="alternate" hreflang="en" href="https://wrungo74-creator.github.io/ApexDigitalMZN/en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://wrungo74-creator.github.io/ApexDigitalMZN/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Apex Digital" />
-  <meta property="og:locale" content="pt_PT" />
-  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale" content="@@OGLOCALE@@" />
+  <meta property="og:locale:alternate" content="@@OGALT@@" />
   <meta property="og:title" data-i18n-content="meta.title" content="{{meta.title}}" />
   <meta property="og:description" data-i18n-content="meta.desc" content="{{meta.desc}}" />
-  <meta property="og:url" content="https://wrungo74-creator.github.io/ApexDigitalMZN/" />
+  <meta property="og:url" content="@@URL@@" />
   <meta property="og:image" content="https://wrungo74-creator.github.io/ApexDigitalMZN/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" data-i18n-content="meta.ogAlt" content="{{meta.ogAlt}}" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" data-i18n-content="meta.title" content="{{meta.title}}" />
+  <meta name="twitter:description" data-i18n-content="meta.desc" content="{{meta.desc}}" />
+  <meta name="twitter:image" content="https://wrungo74-creator.github.io/ApexDigitalMZN/og-image.jpg" />
+  <meta name="twitter:image:alt" data-i18n-content="meta.ogAlt" content="{{meta.ogAlt}}" />
 
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
@@ -28,22 +37,29 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-  <script>document.documentElement.classList.add("js");</script>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Apex Digital",
-    "url": "https://wrungo74-creator.github.io/ApexDigitalMZN/",
-    "logo": "https://wrungo74-creator.github.io/ApexDigitalMZN/apex-mark.png",
-    "description": "Soluções digitais criativas e funcionais: websites, lojas online, design gráfico e gestão de redes sociais.",
-    "telephone": "+258843838675",
-    "areaServed": "MZ"
-  }
+  <script>
+    document.documentElement.classList.add("js");
+    try { if (!sessionStorage.getItem("apex-intro")) document.documentElement.classList.add("intro-on"); } catch (e) { document.documentElement.classList.add("intro-on"); }
   </script>
+
+  @@JSONLD@@
 </head>
 <body>
+  <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="{{intro.aria}}" data-i18n-aria="intro.aria" hidden>
+    <div class="intro-bg" aria-hidden="true"><span class="intro-tri"></span><span class="intro-tri intro-tri--b"></span></div>
+    <div class="intro-logo" aria-hidden="true">
+      <picture><source srcset="apex-mark.webp" type="image/webp" /><img src="apex-mark.png" alt="" width="367" height="287" /></picture>
+    </div>
+    <div class="intro-card">
+      <picture class="intro-mark" aria-hidden="true"><source srcset="apex-mark.webp" type="image/webp" /><img src="apex-mark.png" alt="" width="367" height="287" /></picture>
+      <p class="intro-kicker"><span aria-hidden="true">▲</span> <span data-i18n="intro.kicker">{{intro.kicker}}</span></p>
+      <p class="intro-title" data-i18n-html="hero.title">{{hero.title}}</p>
+      <p class="intro-services" data-i18n="intro.services">{{intro.services}}</p>
+      <button type="button" class="btn btn-primary intro-btn" id="intro-btn"><span data-i18n="intro.btn">{{intro.btn}}</span> <span class="btn-arrow" aria-hidden="true">→</span></button>
+      <p class="intro-brand" aria-hidden="true">APEX DIGITAL</p>
+    </div>
+  </div>
+
   <a class="skip-link" href="#conteudo" data-i18n="skip">{{skip}}</a>
 
   <!-- ============ CABEÇALHO ============ -->

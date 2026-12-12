@@ -37,7 +37,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-  <script>document.documentElement.classList.add("js");</script>
+  <script>
+    document.documentElement.classList.add("js");
+    try { if (!sessionStorage.getItem("apex-intro")) document.documentElement.classList.add("intro-on"); } catch (e) { document.documentElement.classList.add("intro-on"); }
+  </script>
 
   <script type="application/ld+json">
   {
@@ -132,6 +135,21 @@
   </script>
 </head>
 <body>
+  <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Boas-vindas à Apex Digital" data-i18n-aria="intro.aria" hidden>
+    <div class="intro-bg" aria-hidden="true"><span class="intro-tri"></span><span class="intro-tri intro-tri--b"></span></div>
+    <div class="intro-logo" aria-hidden="true">
+      <picture><source srcset="apex-mark.webp" type="image/webp" /><img src="apex-mark.png" alt="" width="367" height="287" /></picture>
+    </div>
+    <div class="intro-card">
+      <picture class="intro-mark" aria-hidden="true"><source srcset="apex-mark.webp" type="image/webp" /><img src="apex-mark.png" alt="" width="367" height="287" /></picture>
+      <p class="intro-kicker"><span aria-hidden="true">▲</span> <span data-i18n="intro.kicker">Agência de serviços digitais · Moçambique</span></p>
+      <p class="intro-title" data-i18n-html="hero.title">O seu negócio merece uma presença digital <em class="serif">mais forte.</em></p>
+      <p class="intro-services" data-i18n="intro.services">Websites · Lojas online · Design gráfico · Redes sociais</p>
+      <button type="button" class="btn btn-primary intro-btn" id="intro-btn"><span data-i18n="intro.btn">Continuar</span> <span class="btn-arrow" aria-hidden="true">→</span></button>
+      <p class="intro-brand" aria-hidden="true">APEX DIGITAL</p>
+    </div>
+  </div>
+
   <a class="skip-link" href="#conteudo" data-i18n="skip">Saltar para o conteúdo</a>
 
   <!-- ============ CABEÇALHO ============ -->

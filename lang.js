@@ -6,6 +6,10 @@
    ========================================================= */
 window.I18N = {
   pt: {
+    "intro.kicker": "Agência de serviços digitais · Moçambique",
+    "intro.services": "Websites · Lojas online · Design gráfico · Redes sociais",
+    "intro.btn": "Continuar",
+    "intro.aria": "Boas-vindas à Apex Digital",
     "meta.title": "Apex Digital Moçambique | Criação de Sites e Lojas Online",
     "meta.desc": "A Apex Digital cria websites, lojas online, flyers e soluções de gestão de redes sociais para empresas e pequenos negócios em Moçambique e no mercado internacional.",
     "meta.ogAlt": "Apex Digital — criação de websites, lojas online e design gráfico em Moçambique",
@@ -186,6 +190,10 @@ window.I18N = {
   },
 
   en: {
+    "intro.kicker": "Digital services agency · Mozambique",
+    "intro.services": "Websites · Online stores · Graphic design · Social media",
+    "intro.btn": "Continue",
+    "intro.aria": "Welcome to Apex Digital",
     "meta.title": "Apex Digital Mozambique | Website and Online Store Development",
     "meta.desc": "Apex Digital builds websites, online stores, flyers and social media management for companies and small businesses in Mozambique and international markets.",
     "meta.ogAlt": "Apex Digital — website, online store and graphic design services in Mozambique",

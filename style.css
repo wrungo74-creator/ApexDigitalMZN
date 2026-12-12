@@ -406,3 +406,38 @@ strong { font-weight: 600; color: var(--white); }
 .gal-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px; }
 .gal-nav .btn { padding-inline: 14px; min-height: 44px; }
 .gal-note { color: var(--text-3, var(--text-2)); font-size: 12px; margin-top: 12px; line-height: 1.5; }
+
+/* ---------- Introdução (logótipo + boas-vindas) ---------- */
+.intro { display: none; }
+html.intro-on .intro { display: block; position: fixed; inset: 0; z-index: 200; background: var(--bg); overflow: hidden; }
+html.intro-on .intro[hidden] { display: block; }
+.intro-bg { position: absolute; inset: 0; background: radial-gradient(60% 50% at 70% 45%, rgba(40,123,255,.22), transparent 70%), linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px) 0 0/64px 64px, linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px) 0 0/64px 64px; }
+.intro-tri { position: absolute; right: -8vmin; bottom: -6vmin; width: 70vmin; height: 70vmin; border: 1px solid rgba(255,255,255,.07); transform: rotate(45deg); }
+.intro-tri--b { right: 4vmin; bottom: 6vmin; width: 46vmin; height: 46vmin; border-color: rgba(40,123,255,.18); }
+.intro-logo { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; animation: introLogo 2.4s var(--ease, ease) forwards; }
+.intro-logo img { width: min(46vw, 210px); height: auto; filter: drop-shadow(0 0 40px rgba(40,123,255,.45)); }
+.intro-card { position: relative; z-index: 1; height: 100%; max-width: 1080px; margin: 0 auto; padding: max(28px, env(safe-area-inset-top)) 24px max(28px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; justify-content: center; gap: clamp(14px, 3vh, 26px); opacity: 0; visibility: hidden; }
+.intro-card.is-in { visibility: visible; animation: introCard .8s var(--ease, ease) .05s forwards; }
+.intro-kicker { margin: 0; font-family: var(--f-mono); font-size: clamp(11px, 2.9vw, 14px); letter-spacing: .16em; text-transform: uppercase; color: var(--blue-2); }
+.intro-title { margin: 0; font-weight: 600; font-size: clamp(34px, 8.4vw, 76px); line-height: 1.04; letter-spacing: -.035em; max-width: 14ch; }
+.intro-title .serif { font-size: 1.04em; }
+.intro-services { margin: 0; color: var(--grey); font-size: clamp(14px, 3.6vw, 18px); line-height: 1.5; max-width: 46ch; }
+.intro-btn { align-self: flex-start; margin-top: clamp(6px, 2vh, 18px); min-height: 52px; padding-inline: 34px; font-size: 16px; }
+.intro-brand { margin: clamp(10px, 4vh, 40px) 0 0; font-family: var(--f-mono); font-size: 13px; letter-spacing: .4em; color: var(--text); }
+.intro.is-leaving { animation: introOut .5s ease forwards; pointer-events: none; }
+@keyframes introLogo { 0% { opacity: 0; transform: scale(.86); } 25% { opacity: 1; transform: scale(1); } 75% { opacity: 1; transform: scale(1.03); } 100% { opacity: 0; transform: scale(1.08); } }
+@keyframes introCard { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes introOut { to { opacity: 0; } }
+@media (min-width: 900px) { .intro-card { padding-inline: 56px; } .intro-title { max-width: 13ch; } }
+@media (max-height: 560px) { .intro-card { gap: 10px; } .intro-title { font-size: clamp(26px, 6vw, 44px); } .intro-brand { display: none; } }
+@media (prefers-reduced-motion: reduce) { .intro-logo { display: none; } .intro-card { visibility: visible; opacity: 1; animation: none; } .intro.is-leaving { animation: none; opacity: 0; } }
+
+.intro-mark { display: block; }
+.intro-mark img { display: block; width: 74px; height: auto; margin-bottom: 4px; }
+@media (min-width: 900px) {
+  .intro-mark { position: absolute; right: 56px; top: 50%; transform: translateY(-54%); }
+  .intro-mark img { width: min(27vw, 380px); margin: 0; filter: drop-shadow(0 0 70px rgba(40,123,255,.4)); }
+  .intro-title { font-size: clamp(48px, 5.2vw, 70px); max-width: 15ch; }
+}
+@media (max-height: 560px) { .intro-mark img { width: 52px; } }
+.intro-title .serif { white-space: nowrap; }
